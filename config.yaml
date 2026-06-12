@@ -1,0 +1,26 @@
+# Список запитів («watch-ів»), за якими стежимо.
+# Кожен має унікальний id, пошуковий запит і власні фільтри та розклад.
+#
+# Поля:
+#   id              — унікальний слаг (використовується як ключ у БД)
+#   query           — пошуковий рядок
+#   category        — рубрика bazos: www (усе), auto, mobil, pc, elektro, foto,
+#                     reality, nabytok, sport, … (див. models._RUBRIKA_HOSTS)
+#   price_min/max   — фільтр ціни в євро (опційно)
+#   location        — PSČ (поштовий індекс), напр. "05801" (опційно)
+#   radius_km       — радіус від location у км (опційно)
+#   max_pages       — скільки сторінок результатів сканувати (по ~20 на сторінку)
+#   schedule_minutes — інтервал запуску в хвилинах
+#   schedule_cron    — АБО cron-вираз (5 полів) замість інтервалу
+
+watches:
+  - id: pc-400-800-surany
+    query:
+    category: pc
+    price_min: 400
+    price_max: 800
+    location: "94201"
+    radius_km: 40
+    max_pages: 3
+    schedule_minutes: 60
+#    schedule_cron: "0 */2 * * *"   # кожні 2 години

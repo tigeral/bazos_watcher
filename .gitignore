@@ -1,0 +1,11 @@
+# Секрети
+.env
+# База даних та дані
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+.idea
