@@ -54,7 +54,8 @@ class WatchConfig:
 
     id: str
     query: str | None = None
-    category: str = "www"
+    subdomain: str = "www"
+    category: str | None = None
     price_min: int | None = None
     price_max: int | None = None
     location: str | None = None  # PSČ (поштовий індекс)
@@ -65,19 +66,25 @@ class WatchConfig:
 
     def search_url(self, *, offset: int = 0) -> str:
         """URL сторінки результатів. ``offset`` — крок пагінації (по 20)."""
-        rubrika = self.category if self.category in _RUBRIKY else "www"
         params = {
+            "rubriky": self.subdomain,
             "hledat": self.query or "",
-            "rubriky": rubrika,
             "hlokalita": self.location or "",
             "humkreis": self.radius_km if self.radius_km is not None else "",
             "cenaod": self.price_min if self.price_min is not None else "",
             "cenado": self.price_max if self.price_max is not None else "",
             "order": "",  # порожнє = сортування за датою (новіші зверху)
+            "Submit": "Hľadať",
+            "crp": "",
+            "kittx": "ano",
         }
-        if offset:
-            params["crz"] = offset
-        return f"https://www.bazos.sk/search.php?{urlencode(params)}"
+        offset_path = f"{offset}/" if offset else ""
+        cat_path = f"{self.category}/" if self.category else ""
+        if self.subdomain != "www":
+            url = f"https://{self.subdomain}.bazos.sk/{cat_path}{offset_path}?{urlencode(params)}"
+        else:
+            url = f"https://{self.subdomain}.bazos.sk/{cat_path}{offset_path}search.php?{urlencode(params)}"
+        return url
 
 
 @dataclass(slots=True)

@@ -62,7 +62,8 @@ def load_watches(config_path: str | Path = "config.yaml") -> list[WatchConfig]:
             WatchConfig(
                 id=wid,
                 query=str(entry["query"] or ""),
-                category=str(entry.get("category", "www")),
+                subdomain=str(entry.get("subdomain", "www")),
+                category=entry.get("category"),
                 price_min=entry.get("price_min"),
                 price_max=entry.get("price_max"),
                 location=entry.get("location"),

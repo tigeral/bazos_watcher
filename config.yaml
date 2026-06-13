@@ -16,11 +16,12 @@
 watches:
   - id: pc-400-800-surany
     query:
-    category: pc
+    subdomain: pc
+    category:
     price_min: 400
     price_max: 800
     location: "94201"
     radius_km: 40
-    max_pages: 3
+    max_pages: 10
     schedule_minutes: 60
 #    schedule_cron: "0 */2 * * *"   # кожні 2 години

@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import logging
 import time
+from datetime import datetime, timedelta
 
 import requests
 
@@ -62,7 +63,9 @@ class TelegramNotifier:
         for change in diff.price_changed:
             self.send(format_price_change(watch_id, change))
         for listing in diff.removed:
-            self.send(format_removed(watch_id, listing))
+            # якщо зникле оголошення було опубліковано більше місяця тому, то не треба турбувати
+            if listing.posted_date and datetime.strptime(listing.posted_date, "%d.%m. %Y") > (datetime.now() - timedelta(days=30)):
+                self.send(format_removed(watch_id, listing))
 
 
 # ── форматування ────────────────────────────────────────────────────────────
@@ -86,6 +89,7 @@ def format_new(watch_id: str, l: Listing) -> str:
         parts.append(f"📍 {_esc(l.location)}")
     if l.posted_date:
         parts.append(f"🗓 {_esc(l.posted_date)}")
+    parts.append(_esc(l.description))
     parts.append(f'<a href="{_esc(l.url)}">Відкрити оголошення</a>')
     return "\n".join(parts)
 
@@ -103,11 +107,12 @@ def format_price_change(watch_id: str, c: PriceChange) -> str:
 
 
 def format_removed(watch_id: str, l: Listing) -> str:
-    return "\n".join(
-        [
-            f"❌ <b>Оголошення зникло</b> · <i>{_esc(watch_id)}</i>",
-            f"<b>{_esc(l.title)}</b>",
-            f"💶 {_esc(_price(l.price))}",
-            f'<a href="{_esc(l.url)}">Останнє посилання</a>',
-        ]
-    )
+    parts = [
+        f"❌ <b>Оголошення зникло</b> · <i>{_esc(watch_id)}</i>",
+        f"<b>{_esc(l.title)}</b>",
+        f"💶 {_esc(_price(l.price))}",
+    ]
+    if l.posted_date:
+        parts.append(f"🗓 {_esc(l.posted_date)}")
+    parts.append(f'<a href="{_esc(l.url)}">Останнє посилання</a>')
+    return "\n".join(parts)

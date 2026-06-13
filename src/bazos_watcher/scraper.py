@@ -143,7 +143,7 @@ def fetch_listings(
     """
     own_session = session is None
     session = session or build_session(settings)
-    base_url = _category_base(watch.category)
+    base_url = f"https://{watch.subdomain}.bazos.sk"
     seen: dict[str, Listing] = {}
     try:
         for page in range(1, watch.max_pages + 1):
