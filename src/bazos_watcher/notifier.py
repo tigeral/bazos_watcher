@@ -5,7 +5,6 @@ from __future__ import annotations
 import html
 import logging
 import time
-from datetime import datetime, timedelta
 
 import requests
 
@@ -63,9 +62,7 @@ class TelegramNotifier:
         for change in diff.price_changed:
             self.send(format_price_change(watch_id, change))
         for listing in diff.removed:
-            # якщо зникле оголошення було опубліковано більше місяця тому, то не треба турбувати
-            if listing.posted_date and datetime.strptime(listing.posted_date, "%d.%m. %Y") > (datetime.now() - timedelta(days=30)):
-                self.send(format_removed(watch_id, listing))
+            self.send(format_removed(watch_id, listing))
 
 
 # ── форматування ────────────────────────────────────────────────────────────

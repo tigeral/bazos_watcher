@@ -90,6 +90,11 @@ class Storage:
         ).fetchall()
         return {r["listing_id"]: _row_to_listing(r) for r in rows}
 
+    def get_all_listings(self, watch_id: str) -> dict[str, Listing]:
+        """Всі оголошення з БД, ключ — listing_id."""
+        rows = self.conn.execute("SELECT * FROM listings").fetchall()
+        return {r["listing_id"]: _row_to_listing(r) for r in rows}
+
     # ── запис ──────────────────────────────────────────────────────────────
 
     def upsert_listings(self, watch_id: str, listings: list[Listing]) -> None:
@@ -167,4 +172,5 @@ def _row_to_listing(r: sqlite3.Row) -> Listing:
         image_url=r["image_url"],
         description=r["description"],
         page=r["last_page"],
+        watch_id=r["watch_id"],
     )

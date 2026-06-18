@@ -73,7 +73,7 @@ def _category_base(category: str) -> str:
     return "https://www.bazos.sk"
 
 
-def _parse_listing(block: Tag, page: int, base_url: str) -> Listing | None:
+def _parse_listing(block: Tag, page: int, base_url: str, watch_id: str) -> Listing | None:
     """Парсить один блок ``div.inzeraty.inzeratyflex`` у ``Listing``."""
     link = block.select_one("h2.nadpis a")
     if link is None or not link.get("href"):
@@ -113,16 +113,17 @@ def _parse_listing(block: Tag, page: int, base_url: str) -> Listing | None:
         posted_date=posted_date,
         image_url=image_url,
         description=description,
+        watch_id=watch_id,
         page=page,
     )
 
 
-def _parse_page(html: str, page: int, base_url: str) -> list[Listing]:
+def _parse_page(html: str, page: int, base_url: str, watch_id: str) -> list[Listing]:
     soup = BeautifulSoup(html, "lxml")
     listings: list[Listing] = []
     for block in soup.select("div.inzeraty.inzeratyflex"):
         try:
-            parsed = _parse_listing(block, page, base_url)
+            parsed = _parse_listing(block, page, base_url, watch_id)
         except Exception:  # noqa: BLE001 — один збій не валить увесь скан
             log.warning("Не вдалось розпарсити блок оголошення", exc_info=True)
             continue
@@ -152,7 +153,7 @@ def fetch_listings(
             log.info("watch=%s page=%d GET %s", watch.id, page, url)
             resp = session.get(url, timeout=20)
             resp.raise_for_status()
-            page_listings = _parse_page(resp.text, page, base_url)
+            page_listings = _parse_page(resp.text, page, base_url, watch.id)
             if not page_listings:
                 log.info("watch=%s page=%d порожня — зупиняюсь", watch.id, page)
                 break

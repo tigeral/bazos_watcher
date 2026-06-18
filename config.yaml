@@ -21,7 +21,7 @@ watches:
     price_min: 400
     price_max: 800
     location: "94201"
-    radius_km: 40
-    max_pages: 10
+    radius_km: 50
+    max_pages: 5
     schedule_minutes: 60
 #    schedule_cron: "0 */2 * * *"   # кожні 2 години

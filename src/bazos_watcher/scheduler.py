@@ -35,8 +35,8 @@ def run_watch(
 
     with Storage(settings.db_path) as storage:
         baseline = not storage.has_history(watch.id)
-        stored = storage.get_active_listings(watch.id)
-        diff = diff_scan(watch.id, listings, stored, watch.max_pages)
+        stored = storage.get_all_listings(watch.id)
+        diff = diff_scan(watch.id, listings, stored)
 
         # Персист: оновити/реактивувати наявні, позначити зниклі, записати ціни.
         storage.upsert_listings(watch.id, listings)

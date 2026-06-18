@@ -42,9 +42,10 @@ class Listing:
     url: str
     price: int | None  # у євро; None якщо «Dohodou» / «V texte» / без ціни
     location: str | None
-    posted_date: str | None  # як на сайті, напр. "11.6. 2026"
+    posted_date: str  # як на сайті, напр. "11.6. 2026"
     image_url: str | None
     description: str | None
+    watch_id: str | None = None  # який запит-стеження породив це оголошення (для визнання видаленим)
     page: int = 1  # на якій сторінці результатів знайдено (1-based)
 
 
